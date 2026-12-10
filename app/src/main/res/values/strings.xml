@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Roamly</string>
+    <string name="welcome_headline">Roam\nYour\nWorld</string>
+    <string name="welcome_subtext">Plan itineraries, reservations, budgets, and packing in one structured travel workspace.</string>
+    <string name="welcome_cta">Continue with Google</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="search_hint">Search destinations, flights, stays...</string>
+    <string name="destinations_title">Destinations</string>
+    <string name="view_all">View all</string>
+    <string name="curated_badge">Curated</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_trips">Trips</string>
+    <string name="nav_ai">Studio</string>
+    <string name="nav_profile">Profile</string>
+    <string name="offline_mode_banner">Offline mode · Showing cached trip data</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+</resources>

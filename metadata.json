@@ -1,0 +1,6 @@
+{
+  "name": "Roamly",
+  "description": "Connected Travel Operating System for planning trips, flights, stays, itineraries, budgets, and AI-powered discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

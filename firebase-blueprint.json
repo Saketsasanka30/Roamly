@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated traveler profile and planning preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "travelStyle": { "type": "string" },
+        "preferredCurrency": { "type": "string" },
+        "homeAirport": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "travelStyle", "preferredCurrency", "homeAirport", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "A travel planner workspace.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "destination": { "type": "string" },
+        "country": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "budgetLimit": { "type": "number" },
+        "currency": { "type": "string" },
+        "travelStyle": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["private", "public"] },
+        "coverKey": { "type": "string" },
+        "membersText": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "destination", "country", "startDate", "endDate", "budgetLimit", "currency", "travelStyle", "visibility", "coverKey", "createdAt", "updatedAt"]
+    },
+    "ItineraryItem": {
+      "title": "ItineraryItem",
+      "description": "Day-by-day activity, flight, stay, restaurant, or transit item in a trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "dayNumber": { "type": "integer" },
+        "sortOrder": { "type": "integer" },
+        "timeSlot": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["flight", "hotel", "restaurant", "attraction", "transit", "activity"] },
+        "location": { "type": "string" },
+        "travelMinutes": { "type": "integer" },
+        "cost": { "type": "number" },
+        "notes": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tripId", "dayNumber", "sortOrder", "timeSlot", "title", "category", "location", "travelMinutes", "cost", "completed", "createdAt", "updatedAt"]
+    },
+    "TripExpense": {
+      "title": "TripExpense",
+      "description": "Travel expense and split entry inside a trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["flight", "hotel", "food", "transport", "activity", "shopping"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "splitCount": { "type": "integer" },
+        "paidBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tripId", "title", "category", "amount", "currency", "splitCount", "paidBy", "createdAt", "updatedAt"]
+    },
+    "PackingItem": {
+      "title": "PackingItem",
+      "description": "Packing checklist item for a trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["clothing", "toiletries", "electronics", "documents", "medicine", "accessories"] },
+        "quantity": { "type": "integer" },
+        "packed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tripId", "name", "category", "quantity", "packed", "createdAt", "updatedAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Flight, hotel, train, restaurant, or activity booking record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "type": { "type": "string", "enum": ["flight", "hotel", "restaurant", "train", "activity"] },
+        "provider": { "type": "string" },
+        "title": { "type": "string" },
+        "confirmationCode": { "type": "string" },
+        "dateTimeLabel": { "type": "string" },
+        "location": { "type": "string" },
+        "status": { "type": "string", "enum": ["confirmed", "pending", "cancelled"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tripId", "type", "provider", "title", "confirmationCode", "dateTimeLabel", "status", "createdAt", "updatedAt"]
+    },
+    "TravelDocument": {
+      "title": "TravelDocument",
+      "description": "Private travel document metadata attached to a trip.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "title": { "type": "string" },
+        "docType": { "type": "string", "enum": ["passport", "visa", "ticket", "hotel", "insurance", "other"] },
+        "referenceNumber": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "uriString": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tripId", "title", "docType", "createdAt", "updatedAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "Saved destination, flight, hotel, or restaurant.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["destination", "flight", "hotel", "restaurant"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "priceLabel": { "type": "string" },
+        "folder": { "type": "string" },
+        "deepLink": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "title", "folder", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated traveler profile and preferences."
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "User's trips."
+    },
+    "/users/{userId}/trips/{tripId}/itinerary/{itemId}": {
+      "schema": { "$ref": "#/entities/ItineraryItem" },
+      "description": "Day-by-day itinerary stops for a trip."
+    },
+    "/users/{userId}/trips/{tripId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/TripExpense" },
+      "description": "Expense entries for a trip."
+    },
+    "/users/{userId}/trips/{tripId}/packing/{packId}": {
+      "schema": { "$ref": "#/entities/PackingItem" },
+      "description": "Packing checklist items for a trip."
+    },
+    "/users/{userId}/trips/{tripId}/reservations/{resId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Booking confirmations for a trip."
+    },
+    "/users/{userId}/trips/{tripId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/TravelDocument" },
+      "description": "Travel document records for a trip."
+    },
+    "/users/{userId}/saved/{savedId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "User's saved places, flights, hotels, and dining spots."
+    }
+  }
+}
